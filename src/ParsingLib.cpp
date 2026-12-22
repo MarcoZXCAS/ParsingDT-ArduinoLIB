@@ -20,7 +20,7 @@ String ParsingLib::trim(String str) {
     return str.substring(start, end + 1);
 }
 
-// --- ParsingData: overload con numero fisso di parametri ---
+// --- ParsingData: overloads with a fixed number of arguments ---
 
 String ParsingLib::ParsingData(const char* data1) {
     return String(data1);
@@ -117,7 +117,7 @@ String ParsingLib::ParsingData(const char* data1, const char* data2, const char*
     return result;
 }
 
-// --- Overload con delimitatore personalizzato ---
+// --- Overloads with a custom delimiter ---
 
 String ParsingLib::ParsingData(const char* data1, const char* data2, char delimiter) {
     String result = String(data1);
@@ -146,7 +146,7 @@ String ParsingLib::ParsingData(const char* data1, const char* data2, const char*
     return result;
 }
 
-// --- Versione con array di String ---
+// --- Overload that accepts a String array ---
 
 String ParsingLib::ParsingData(String* dataArray, int count, char delimiter) {
     if (dataArray == nullptr || count <= 0) return "";
@@ -186,7 +186,7 @@ String* ParsingLib::DeParsing(String input, char delimiter, int& count) {
     return fields;
 }
 
-// --- Utility ---
+// --- Utilities ---
 
 int ParsingLib::countFields(String input, char delimiter) {
     if (input.length() == 0) return 0;

@@ -10,10 +10,10 @@ class ParsingLib {
 public:
     ParsingLib();
 
-    // Imposta il delimitatore di default
+    // Sets the default delimiter.
     void setDelimiter(char delim);
 
-    // ParsingData: assembla N dati in una stringa con delimitatore
+    // ParsingData: joins N values into a delimited string.
     static String ParsingData(const char* data1);
     static String ParsingData(const char* data1, const char* data2);
     static String ParsingData(const char* data1, const char* data2, const char* data3);
@@ -23,18 +23,18 @@ public:
     static String ParsingData(const char* data1, const char* data2, const char* data3, const char* data4, const char* data5, const char* data6, const char* data7);
     static String ParsingData(const char* data1, const char* data2, const char* data3, const char* data4, const char* data5, const char* data6, const char* data7, const char* data8);
 
-    // Versione con delimitatore personalizzato
+    // Overloads with a custom delimiter.
     static String ParsingData(const char* data1, const char* data2, char delimiter);
     static String ParsingData(const char* data1, const char* data2, const char* data3, char delimiter);
     static String ParsingData(const char* data1, const char* data2, const char* data3, const char* data4, char delimiter);
 
-    // Versione con array di String
+    // Overload that accepts a String array.
     static String ParsingData(String* dataArray, int count, char delimiter = ',');
 
-    // DeParsing: divide una stringa e restituisce un array di campi
+    // DeParsing: splits a string and returns an array of fields.
     static String* DeParsing(String input, char delimiter, int& count);
 
-    // Utility
+    // Utilities.
     static int countFields(String input, char delimiter);
     static String getField(String input, char delimiter, int index);
     static bool isValid(int count);

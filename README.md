@@ -1,67 +1,67 @@
 # ParsingDT-ArduinoLIB
 
-Libreria Arduino per assemblare e dividere stringhe usando un delimitatore personalizzabile.
+An Arduino library for joining and splitting strings using a customizable delimiter.
 
-## Installazione
+## Installation
 
-Apri `ParsingDT-ArduinoLIB` come libreria in Arduino IDE oppure copia la cartella del repository nella cartella `libraries` dell'IDE. Poi includi la libreria nello sketch:
+Open `ParsingDT-ArduinoLIB` as a library in the Arduino IDE, or copy the repository folder into the IDE's `libraries` folder. Include the library in your sketch:
 
 ```cpp
 #include <ParsingLib.h>
 ```
 
-Un esempio completo è disponibile in `examples/BasicUsage/BasicUsage.ino`.
+A complete example is available at `examples/BasicUsage/BasicUsage.ino`.
 
 ## ParsingData
 
-Unisci da 1 fino a 8 valori `const char*` con il delimitatore predefinito `,`:
+Join 1 to 8 `const char*` values using the default delimiter, `,`:
 
 ```cpp
-String data = ParsingLib::ParsingData("temp", "25.5", "umidita");
-// temp,25.5,umidita
+String data = ParsingLib::ParsingData("temp", "25.5", "humidity");
+// temp,25.5,humidity
 ```
 
-Per 2, 3 o 4 valori puoi passare il delimitatore come ultimo parametro `char`:
+For 2, 3, or 4 values, you can pass a delimiter as the final `char` parameter:
 
 ```cpp
 String data = ParsingLib::ParsingData("a", "b", "c", ';');
 // a;b;c
 ```
 
-Quando il numero di dati è noto solo a runtime, usa un array di `String` e il relativo contatore:
+When the number of values is only known at runtime, use a `String` array and its element count:
 
 ```cpp
-String valori[] = {"sensor1", "123", "OK"};
-String data = ParsingLib::ParsingData(valori, 3); // usa ','
-String custom = ParsingLib::ParsingData(valori, 3, ';');
+String values[] = {"sensor1", "123", "OK"};
+String data = ParsingLib::ParsingData(values, 3); // Uses ','
+String custom = ParsingLib::ParsingData(values, 3, ';');
 ```
 
 ## DeParsing
 
-`DeParsing()` restituisce un array dinamico di `String` e il numero di campi tramite il parametro `count`:
+`DeParsing()` returns a dynamically allocated array of `String` values and writes the number of fields to the `count` parameter:
 
 ```cpp
 int count = 0;
-String* campi = ParsingLib::DeParsing("temp,25.5,umidita", ',', count);
+String* fields = ParsingLib::DeParsing("temp,25.5,humidity", ',', count);
 
 if (ParsingLib::isValid(count)) {
     for (int i = 0; i < count; i++) {
-        Serial.println(campi[i]);
+        Serial.println(fields[i]);
     }
-    delete[] campi;
+    delete[] fields;
 }
 ```
 
-La stringa vuota produce `count == PARSING_ERROR` (`-1`) e `campi == nullptr`. Usa sempre `isValid(count)` prima di leggere l'array e chiama `delete[] campi` dopo l'uso per evitare leak di memoria su schede con poca RAM.
+An empty input sets `count` to `PARSING_ERROR` (`-1`) and returns `nullptr`. Always check `isValid(count)` before accessing the array, and call `delete[] fields` when finished to avoid memory leaks, especially on boards with limited RAM.
 
-Gli altri campi utili sono:
+Other useful methods:
 
-- `countFields(input, delimiter)` conta i campi senza allocare un array.
-- `getField(input, delimiter, index)` restituisce un campo diretto; restituisce `""` se l'indice non esiste.
-- `isValid(count)` indica se il valore restituito da `DeParsing()` è utilizzabile.
+- `countFields(input, delimiter)` counts fields without allocating an array.
+- `getField(input, delimiter, index)` returns the field at the given index, or `""` if the index is out of range.
+- `isValid(count)` indicates whether the result from `DeParsing()` is usable.
 
-Ogni campo estratto da `DeParsing()` e `getField()` viene trimmato rimuovendo spazi, tab, CR e LF iniziali/finali. Ad esempio, `" temp , 25.5 "` viene diviso in `"temp"` e `"25.5"`.
+Fields returned by `DeParsing()` and `getField()` are trimmed of leading and trailing spaces, tabs, CR, and LF. For example, `" temp , 25.5 "` is split into `"temp"` and `"25.5"`.
 
-## Licenza
+## License
 
-Questo progetto è distribuito con licenza MIT. Consulta il file [LICENSE](LICENSE) per il testo completo.
+This project is distributed under the MIT License. See the [LICENSE](LICENSE) file for the full text.
