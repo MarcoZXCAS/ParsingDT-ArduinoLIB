@@ -11,6 +11,3 @@ Il parametro count viene impostato a PARSING_ERROR (-1) quando la stringa in inp
 Trim automatico
 
 Ogni campo estratto viene passato attraverso la funzione trim() che rimuove spazi, tab, ritorni a capo e caratteri di nuova riga. Questo rende la libreria robusta anche con dati sporchi, ad esempio "temp , 25.5 , umidita" viene pulito automaticamente.
-Memoria e performance
-
-Su Arduino UNO (2KB RAM) la libreria è leggera perché non usa std::vector o std::string. Usa esclusivamente String di Arduino e allocazione dinamica controllata. Per progetti con molti parsing in loop, considera di预先riservare la memoria o usare un buffer fisso.
